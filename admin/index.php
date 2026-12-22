@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__ . '/../app/functions.php';require_admin();
+$stats=['products'=>(int)db()->query("SELECT COUNT(*) FROM products")->fetchColumn(),'orders'=>(int)db()->query("SELECT COUNT(*) FROM orders")->fetchColumn(),'pending'=>(int)db()->query("SELECT COUNT(*) FROM orders WHERE status='pending'")->fetchColumn(),'revenue'=>(float)db()->query("SELECT COALESCE(SUM(total),0) FROM orders WHERE status NOT IN ('cancelled')")->fetchColumn()];
+render_header('Admin dashboard');
+?><section class="section-wrap page-section"><div class="admin-top"><div><p class="eyebrow">CONTROL ROOM</p><h1 class="page-title">Good day, administrator.</h1></div><a class="text-button" href="<?= e(url('admin/logout.php')) ?>">Sign out ↗</a></div><div class="admin-nav"><a href="<?= e(url('admin/products.php')) ?>">Manage products →</a><a href="<?= e(url('admin/orders.php')) ?>">Manage orders →</a><a href="<?= e(url()) ?>">View storefront ↗</a></div><div class="stats-grid"><?php foreach($stats as $k=>$v): ?><div class="stat-card"><span><?= e(ucfirst($k)) ?></span><strong><?= $k==='revenue'?money($v):$v ?></strong></div><?php endforeach; ?></div></section><?php render_footer(); ?>
