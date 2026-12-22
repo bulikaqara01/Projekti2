@@ -12,7 +12,7 @@ render_header('A wardrobe of modern classics');
 ?>
 <section class="hero">
  <div class="hero-image hero-left"></div><div class="hero-image hero-center"></div><div class="hero-image hero-right"></div>
- <div class="hero-copy"><p class="eyebrow">THE FALL / WINTER EDIT · 2026</p><h1>Elegance is<br><em>never</em> loud.</h1>
+ <div class="hero-copy"><p class="eyebrow">THE FALL / WINTER EDIT · 2027</p><h1>Elegance is<br><em>never</em> loud.</h1>
  <p>Timeless pieces. Exceptional details.<br>A new perspective on everyday dressing.</p>
  <a class="button button-light" href="#collection">Discover the collection</a></div>
  <div class="hero-index">01 — 04 <span>SCROLL TO EXPLORE ↓</span></div>
